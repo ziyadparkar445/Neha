@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Neha 💕</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9ec8, #ff6ba3, #ff80b3);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 20px;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5rem;
+    }
+
+    .subtitle {
+      font-size: 1.5rem;
+      margin: 20px 0;
+    }
+
+    .surprise-btn {
+      background: white;
+      color: #ff4081;
+      border: none;
+      padding: 18px 40px;
+      font-size: 1.3rem;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+
+    /* Game Section */
+    .game-section {
+      padding: 80px 20px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .game-container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      color: #d81b60;
+      border-radius: 30px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .item {
+      font-size: 3.5rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .item:hover {
+      transform: scale(1.4);
+    }
+
+    /* Popup */
+    .popup-message {
+      position: fixed;
+      transform: translate(-50%, -100%);
+      background: white;
+      color: #d81b60;
+      padding: 18px 22px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      font-size: 1.05rem;
+      max-width: 320px;
+      line-height: 1.5;
+      text-align: center;
+      animation: fadePop 0.3s ease;
+      z-index: 999;
+    }
+
+    @keyframes fadePop {
+      from { opacity: 0; transform: translate(-50%, -80%) scale(0.8); }
+      to { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+    }
+
+    .footer-love {
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>My Neha 💗</h1>
+    <p class="subtitle">I got something special for you today 💕</p>
+    <button class="surprise-btn" onclick="showSurprise()">Click for Surprise 💖</button>
+  </section>
+
+  <!-- Game -->
+  <section class="game-section" id="game">
+    <div class="game-container">
+      <h2>Tap what you want ❤️</h2>
+
+      <div class="items">
+        <span class="item" onclick="giveLove(this)">🧸</span>
+        <span class="item" onclick="giveLove(this)">🍫</span>
+        <span class="item" onclick="giveLove(this)">☕</span>
+        <span class="item" onclick="giveLove(this)">🌸</span>
+        <span class="item" onclick="giveLove(this)">🛁</span>
+        <span class="item" onclick="giveLove(this)">💆‍♀️</span>
+        <span class="item" onclick="giveLove(this)">🎥</span>
+        <span class="item" onclick="giveLove(this)">🤗</span>
+      </div>
+
+      <div class="footer-love">
+        I love you so much Neha 💕
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function showSurprise() {
+      document.getElementById('game').scrollIntoView({ behavior: "smooth" });
+    }
+
+    function giveLove(el) {
+      const messages = {
+        '🧸': "Aww Neha, here's a big soft teddy bear just for you 🧸<br>I wish I could be there to hold you tight in my arms right now. You can cuddle this and imagine it's me. I love you so much baby.",
+
+        '🍫': "All your favorite chocolates are coming your way 🍫<br>Eat as many as you want, my sweet girl. You deserve to be pampered today. Every bite has my love in it.",
+
+        '☕': "Warm, comforting hot chocolate or tea made with extra love just for you ☕<br>Drink slowly and feel my warmth around you. I'm right here taking care of my Neha.",
+
+        '🌸': "Beautiful fresh flowers for the most beautiful girl I know 🌸<br>You bring so much color and happiness into my life, Neha. Even on tough days, you are my sunshine.",
+
+        '🛁': "A nice warm relaxing bath is ready for you 🛁<br>Imagine the water, your favorite scent, and me gently taking care of you. You deserve to feel completely relaxed, my love.",
+
+        '💆‍♀️': "Close your eyes, Neha... I'm giving you the gentlest head and back massage 💆‍♀️<br>Let all the discomfort melt away. You are so precious to me and I want you to feel good.",
+
+        '🎥': "Let's have a cozy movie night together 🎥<br>Snuggled under a blanket, my arm around you, holding your hand the whole time. We can watch whatever makes you happy.",
+
+        '🤗': "I'm wrapping my arms around you so tightly right now 🤗<br>Big, warm, loving hug that doesn't end. I’m here with you through every moment. You are never alone, Neha."
+      };
+
+      const popup = document.createElement('div');
+      popup.className = 'popup-message';
+      popup.innerHTML = messages[el.textContent];
+
+      document.body.appendChild(popup);
+
+      const rect = el.getBoundingClientRect();
+      popup.style.left = rect.left + rect.width / 2 + 'px';
+      popup.style.top = rect.top + 'px';
+
+      el.style.transform = 'scale(2)';
+      setTimeout(() => el.style.transform = 'scale(1)', 500);
+
+      setTimeout(() => popup.remove(), 4000);
+    }
+  </script>
+
+</body>
+</html>
